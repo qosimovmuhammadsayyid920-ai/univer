@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ courses.title }} - Studentlar{% endblock %}
+
+{% block content %}
+
+    <a href="{% url 'home' %}" style="color: #2980b9; text-decoration: none;">← Orqaga</a>
+
+    <h2 style="margin-top: 20px;">📘 {{ courses.title }} kursi studentlari</h2>
+    <p style="color: #666; margin-bottom: 25px;">{{ courses.description }}</p>
+
+    <table style="width: 100%; background: white; border-collapse: collapse; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
+        <thead style="background: #2c3e50; color: white;">
+            <tr>
+                <th style="padding: 12px; text-align: left;">Ism</th>
+                <th style="padding: 12px; text-align: left;">Telefon</th>
+                <th style="padding: 12px; text-align: left;">Yosh</th>
+                <th style="padding: 12px; text-align: left;">Manzil</th>
+                <th style="padding: 12px; text-align: left;">Amal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in student %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px;">{{ s.user.username }}</td>
+                <td style="padding: 12px;">{{ s.phone }}</td>
+                <td style="padding: 12px;">{{ s.age }}</td>
+                <td style="padding: 12px;">{{ s.address }}</td>
+                <td style="padding: 12px;">
+                    <a href="{% url 'student_detail' s.id %}" class="btn">Batafsil</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 20px; text-align: center; color: #999;">Bu kursda studentlar yo'q.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

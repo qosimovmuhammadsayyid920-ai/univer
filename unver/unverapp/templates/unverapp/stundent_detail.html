@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ stundet.user.username }} - Ma'lumot{% endblock %}
+
+{% block content %}
+
+    <a href="{% url 'home' %}" style="color: #2980b9; text-decoration: none;">← Orqaga</a>
+
+    <div style="background: white; border-radius: 8px; padding: 30px; margin-top: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); max-width: 600px;">
+
+        <!-- Avatar -->
+        <div style="text-align: center; margin-bottom: 25px;">
+            {% if stundet.avatar %}
+                <img src="{{ stundet.avatar.url }}" alt="avatar"
+                     style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #2c3e50;">
+            {% else %}
+                <div style="width: 120px; height: 120px; border-radius: 50%; background: #2c3e50; color: white;
+                            font-size: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                    👤
+                </div>
+            {% endif %}
+            <h2 style="margin-top: 15px;">{{ stundet.user.username }}</h2>
+        </div>
+
+        <!-- Ma'lumotlar -->
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; color: #666; width: 40%;">📧 Email</td>
+                <td style="padding: 12px;"><strong>{{ stundet.user.email }}</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; color: #666;">📞 Telefon</td>
+                <td style="padding: 12px;"><strong>{{ stundet.phone }}</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; color: #666;">🎂 Yosh</td>
+                <td style="padding: 12px;"><strong>{{ stundet.age }}</strong></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px; color: #666;">📍 Manzil</td>
+                <td style="padding: 12px;"><strong>{{ stundet.address }}</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; color: #666;">📚 Kursi</td>
+                <td style="padding: 12px;">
+                    <a href="{% url 'student_by_category' stundet.courses.id %}" class="btn">
+                        {{ stundet.courses.title }}
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+{% endblock %}
