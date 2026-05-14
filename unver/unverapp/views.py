@@ -62,3 +62,37 @@ def create_student(request: HttpRequest):
         }
         return render(request, 'unverapp/create_student.html', context)
     return redirect('home')
+
+def update_stundet(request: HttpRequest, student_id: int):
+    if request.user.is_staff:
+        student = Student.objects.get(id=student_id)
+        if request.method == "POST":
+            form = StudentForm(data=request.POST, files=request.FILES, instance=student)
+            if form.is_valid():
+                student = form.save(commit=False)
+                student.user = request.user
+                student.save()
+                return redirect('student_detail', student_id=student_id)
+        else:
+            form = StudentForm(instance=student)
+        context = {
+            "form": form
+        }
+        return render(request, 'unverapp/update_stundet.html', context)
+    return redirect('home')
+
+def update_course(request: HttpRequest, course_id: int):
+    if request.user.is_staff:
+        course = Course.objects.get(id=course_id)
+        if request.method == "POST":
+            form = CourseForm(data=request.POST, files=request.FILES, instance=course)
+            if form.is_valid():
+                form.save()
+                return redirect('course', course_id=course_id)
+        else:
+            form = CourseForm(instance=course)
+        context = {
+            'form': form
+        }
+        return render(request, 'unverapp/course_update.html', context)
+    return redirect('home')
