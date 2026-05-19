@@ -1,6 +1,40 @@
-<header style="background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
+<header
+    style="background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
     <h1 style="font-size: 22px;">🎓 University</h1>
     <nav>
-        <a href="{% url 'home' %}" style="color: white; text-decoration: none; margin-left: 20px;">Bosh sahifa</a>
+        <a href="{% url 'home' %}" style="color: white; text-decoration: none; margin-left: 20px;">Bosh sahifa</a> |
+        <a href="{% url 'create_student' %}" style="color: white; text-decoration: none; margin-left: 20px;">Kursga yozilish</a> |
+        {% if not request.user.is_authenticated %}
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <!-- Container wrapper -->
+            <div class="container">
+                <button data-mdb-collapse-init class="navbar-toggler" type="button"
+                    data-mdb-target="#navbarButtonsExample" aria-controls="navbarButtonsExample" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Collapsible wrapper -->
+                <div class="collapse navbar-collapse" id="navbarButtonsExample">
+
+                    <div class="d-flex align-items-center">
+                        <a href="{% url 'login' %}" data-mdb-ripple-init type="button" class="btn btn-link px-3 me-2">
+                            Login
+                        </a>
+                        <a href="{% url 'register' %}" data-mdb-ripple-init type="button" class="btn btn-primary me-3">
+                            Sign up for free
+                        </a>
+                    </div>
+                    {% else %}
+                    <a href="{% url 'logout' %}" class="btn btn-danger">Chiqish</a>
+                </div>
+                <!-- Collapsible wrapper -->
+            </div>
+            <!-- Container wrapper -->
+        </nav>
+        <!-- Navbar -->
+        {{ request.user.username}}
+        {% endif %}
     </nav>
 </header>

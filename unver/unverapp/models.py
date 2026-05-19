@@ -12,7 +12,7 @@ class Course(models.Model):
         return self.title
     
 class Student(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True)
     phone = models.CharField(max_length=20, default='+998')
     age = models.PositiveIntegerField()
     address = models.CharField(max_length=200)

@@ -2,6 +2,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from .models import Course, Student
 from django.http import HttpRequest
 from .forms import CourseForm, StudentForm
+from django.contrib.auth.models import User
 
 def home(request: HttpRequest):
     courses = Course.objects.all()
@@ -9,7 +10,8 @@ def home(request: HttpRequest):
 
     context = {
         'courses': courses,
-        'students': students
+        'students': students,
+        'user': User.objects.all().count()
     }
     return render(request, 'unverapp/home.html', context)
 
@@ -47,7 +49,6 @@ def create_course(request: HttpRequest):
     return redirect('home')
 
 def create_student(request: HttpRequest):
-    if request.user.is_staff:
         if request.method == "POST":
             form = StudentForm(data=request.POST, files=request.FILES)
             if form.is_valid():
@@ -61,9 +62,8 @@ def create_student(request: HttpRequest):
             "form": form
         }
         return render(request, 'unverapp/create_student.html', context)
-    return redirect('home')
 
-def update_stundet(request: HttpRequest, student_id: int):
+def update_student(request: HttpRequest, student_id: int):
     if request.user.is_staff:
         student = Student.objects.get(id=student_id)
         if request.method == "POST":
@@ -78,7 +78,7 @@ def update_stundet(request: HttpRequest, student_id: int):
         context = {
             "form": form
         }
-        return render(request, 'unverapp/update_stundet.html', context)
+        return render(request, 'unverapp/update_student.html', context)
     return redirect('home')
 
 def update_course(request: HttpRequest, course_id: int):
@@ -88,11 +88,11 @@ def update_course(request: HttpRequest, course_id: int):
             form = CourseForm(data=request.POST, files=request.FILES, instance=course)
             if form.is_valid():
                 form.save()
-                return redirect('course', course_id=course_id)
+                return redirect('student_by_category', course_id=course_id)
         else:
             form = CourseForm(instance=course)
         context = {
             'form': form
         }
         return render(request, 'unverapp/course_update.html', context)
-    return redirect('home')
+    return redirect('home') 
