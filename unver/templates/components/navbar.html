@@ -3,7 +3,9 @@
     <h1 style="font-size: 22px;">🎓 University</h1>
     <nav>
         <a href="{% url 'home' %}" style="color: white; text-decoration: none; margin-left: 20px;">Bosh sahifa</a> |
-        <a href="{% url 'create_student' %}" style="color: white; text-decoration: none; margin-left: 20px;">Kursga yozilish</a> |
+        {% if perms.unverapp.add_student %}
+        <a href="{% url 'create_student' %}" style="color: white; text-decoration: none; margin-left: 20px;">Oquvchi qoshish</a> |
+        {% endif %}
         {% if not request.user.is_authenticated %}
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg bg-body-tertiary">

@@ -3,10 +3,23 @@
 {% block title %}{{ courses.title }} - Studentlar{% endblock %}
 
 {% block content %}
-
     <a href="{% url 'home' %}" style="color: #2980b9; text-decoration: none;">← Orqaga</a>
 
-    <h2 style="margin-top: 20px;">📘 {{ courses.title }} kursi studentlari</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; margin-bottom:8px;">
+        <h2>📘 {{ courses.title }} kursi studentlari</h2>
+        {% if perms.unverapp.change_course %}
+        <div style="display:flex; gap:8px;">
+            <a href="{% url 'update_course' courses.id %}"
+               style="padding:8px 16px; background:#e67e22; color:white; text-decoration:none; border-radius:4px; font-size:14px;">
+                ✏️ Kursni tahrirlash
+            </a>
+            <a href="{% url 'delete_course' courses.id %}"
+               style="padding:8px 16px; background:#e74c3c; color:white; text-decoration:none; border-radius:4px; font-size:14px;">
+                🗑️ Kursni o'chirish
+            </a>
+        </div>
+        {% endif %}
+    </div>
     <p style="color: #666; margin-bottom: 25px;">{{ courses.description }}</p>
 
     <table style="width: 100%; background: white; border-collapse: collapse; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
@@ -27,7 +40,17 @@
                 <td style="padding: 12px;">{{ s.age }}</td>
                 <td style="padding: 12px;">{{ s.address }}</td>
                 <td style="padding: 12px;">
-                    <a href="{% url 'student_detail' s.id %}" class="btn">Batafsil</a>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <a href="{% url 'student_detail' s.id %}" class="btn">Batafsil</a>
+                        {% if perms.unverapp.change_student %}
+                        <a href="{% url 'update_student' s.id %}"
+                           style="display:inline-block; padding:8px 14px; background:#e67e22; color:white; text-decoration:none; border-radius:4px; font-size:13px;">✏️</a>
+                        {% endif%}
+                        {% if perms.unverapp.delete_student %}
+                        <a href="{% url 'delete_stundet' s.id %}"
+                           style="display:inline-block; padding:8px 14px; background:#e74c3c; color:white; text-decoration:none; border-radius:4px; font-size:13px;">🗑️</a>
+                        {% endif %}
+                    </div>
                 </td>
             </tr>
             {% empty %}
@@ -37,5 +60,4 @@
             {% endfor %}
         </tbody>
     </table>
-
 {% endblock %}

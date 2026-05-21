@@ -50,6 +50,20 @@
             </tr>
         </table>
 
+        <!-- Amallar (faqat admin uchun) -->
+        {% if perms.unverapp.change_student %}
+        <div style="display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end;">
+            <a href="{% url 'update_student' stundet.id %}"
+               style="padding:10px 20px; background:#e67e22; color:white; text-decoration:none; border-radius:4px; font-size:14px;">
+                ✏️ Tahrirlash
+            </a>
+            <a href="{% url 'delete_stundet' stundet.id %}"
+               style="padding:10px 20px; background:#e74c3c; color:white; text-decoration:none; border-radius:4px; font-size:14px;">
+                🗑️ O'chirish
+            </a>
+        </div>
+        {% endif %}
+
     </div>
 
 {% endblock %}

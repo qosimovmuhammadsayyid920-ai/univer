@@ -13,7 +13,13 @@
             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">{{ course.description }}</p>
             <p style="margin-bottom: 5px;">💰 <strong>{{ course.price }} so'm</strong></p>
             <p style="margin-bottom: 15px;">⏱ {{ course.duration }} soat</p>
-            <a href="{% url 'student_by_category' course.id %}" class="btn">Studentlarni ko'rish</a>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="{% url 'student_by_category' course.id %}" class="btn">Studentlarni ko'rish</a>
+                {% if user.is_staff %}
+                <a href="{% url 'update_course' course.id %}" style="display:inline-block; padding:8px 14px; background:#e67e22; color:white; text-decoration:none; border-radius:4px; font-size:13px;">✏️ Tahrir</a>
+                <a href="{% url 'delete_course' course.id %}" style="display:inline-block; padding:8px 14px; background:#e74c3c; color:white; text-decoration:none; border-radius:4px; font-size:13px;">🗑️ O'chir</a>
+                {% endif %}
+            </div>
         </div>
         {% empty %}
         <p>Hozircha kurslar yo'q.</p>
@@ -40,7 +46,13 @@
                 <td style="padding: 12px;">{{ student.age }}</td>
                 <td style="padding: 12px;">{{ student.courses.title }}</td>
                 <td style="padding: 12px;">
-                    <a href="{% url 'student_detail' student.id %}" class="btn">Batafsil</a>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <a href="{% url 'student_detail' student.id %}" class="btn">Batafsil</a>
+                        {% if user.is_staff %}
+                        <a href="{% url 'update_student' student.id %}" style="display:inline-block; padding:8px 14px; background:#e67e22; color:white; text-decoration:none; border-radius:4px; font-size:13px;">✏️</a>
+                        <a href="{% url 'delete_stundet' student.id %}" style="display:inline-block; padding:8px 14px; background:#e74c3c; color:white; text-decoration:none; border-radius:4px; font-size:13px;">🗑️</a>
+                        {% endif %}
+                    </div>
                 </td>
             </tr>
             {% empty %}

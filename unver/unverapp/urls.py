@@ -8,5 +8,7 @@ urlpatterns = [
     path('student/create/', views.create_student, name="create_student"),
     path('student/<int:student_id>/', views.student_detail, name='student_detail'),
     path('student/update/<int:student_id>', views.update_student, name='update_student'),
-    path('course/update/<int:course_id>/', views.update_course, name='update_course')
+    path('student/<int:student_id>/', views.delete_student, name='delete_stundet'),
+    path('course/update/<int:course_id>/', views.update_course, name='update_course'),
+    path('course/<int:course_id>/delete/', views.delete_course, name='delete_course')
 ]
